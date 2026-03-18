@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webex Weekly Assistant</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --ink: #18212c;
+      --muted: #5c6773;
+      --panel: rgba(255, 252, 247, 0.78);
+      --accent: #d46a2f;
+      --accent-2: #2d6a73;
+      --line: rgba(24, 33, 44, 0.12);
+      --shadow: 0 24px 70px rgba(24, 33, 44, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(212, 106, 47, 0.18), transparent 28%),
+        radial-gradient(circle at right 20%, rgba(45, 106, 115, 0.15), transparent 24%),
+        linear-gradient(180deg, #fbf7f0 0%, var(--bg) 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-top: 24px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-copy {
+      padding: 44px;
+    }
+
+    .eyebrow {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      color: var(--accent-2);
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 600;
+      line-height: 1.03;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 5vw, 5rem);
+      max-width: 11ch;
+    }
+
+    .subhead {
+      margin-top: 18px;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 0.96rem;
+      background: #fffdf8;
+    }
+
+    .button.primary {
+      background: var(--ink);
+      color: #fffaf1;
+      border-color: transparent;
+    }
+
+    .hero-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(135deg, rgba(24, 33, 44, 0.96), rgba(45, 106, 115, 0.88));
+      color: #f8f4ec;
+    }
+
+    .digest-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    .digest-title {
+      font-size: 2rem;
+      margin-top: 14px;
+    }
+
+    .digest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .mini {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mini strong {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 60ch;
+      line-height: 1.55;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(212, 106, 47, 0.11);
+      color: #8f471e;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .flow-step {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--line);
+      min-height: 170px;
+    }
+
+    .flow-step span {
+      display: inline-block;
+      color: var(--accent-2);
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .doc-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .doc-link {
+      text-decoration: none;
+      padding: 20px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.72);
+      display: block;
+    }
+
+    .doc-link strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      margin-top: 34px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .grid-3,
+      .flow,
+      .doc-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <section class="panel hero-copy">
+        <div class="eyebrow">AI Meeting Intelligence</div>
+        <h1>Turn a week of Webex meetings into one clear plan.</h1>
+        <p class="subhead">
+          Webex Weekly Assistant is a product concept for people buried in meetings, recordings, and overlapping calls. It creates one trusted weekly briefing with decisions, action items, blockers, and the next best moves.
+        </p>
+        <div class="cta-row">
+          <a class="button primary" href="./mockup/index.html">Open HTML Mockup</a>
+          <a class="button" href="./docs/product-prd.md">Read the PRD</a>
+          <a class="button" href="./docs/system-design.md">View System Design</a>
+          <a class="button" href="./docs/deployment-models.md">See Deployment Models</a>
+        </div>
+      </section>
+      <aside class="panel hero-card">
+        <div>
+          <div class="digest-label">Sample Monday Digest</div>
+          <div class="digest-title">You had 11 meetings last week. Three need follow-up.</div>
+        </div>
+        <div class="digest-grid">
+          <div class="mini">
+            <strong>5</strong>
+            decisions detected
+          </div>
+          <div class="mini">
+            <strong>7</strong>
+            action items extracted
+          </div>
+          <div class="mini">
+            <strong>2</strong>
+            overlapping meetings flagged
+          </div>
+          <div class="mini">
+            <strong>1</strong>
+            urgent customer risk
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Why this exists</h2>
+        <p>Most meeting tools help with one meeting at a time. This concept focuses on the real pain: understanding an entire week of meetings without rewatching everything.</p>
+      </div>
+      <div class="grid-3">
+        <article class="panel card">
+          <div class="pill">Problem</div>
+          <h3>Meeting overload is now a memory problem</h3>
+          <p>Users attend too many meetings, miss overlapping sessions, and rarely return to recordings. Important context disappears into a pile of links and transcripts.</p>
+        </article>
+        <article class="panel card">
+          <div class="pill">Approach</div>
+          <h3>Weekly intelligence instead of transcript clutter</h3>
+          <p>The assistant gathers meetings from the last seven days, extracts decisions and actions, and delivers a calm digest with direct source evidence.</p>
+        </article>
+        <article class="panel card">
+          <div class="pill">Outcome</div>
+          <h3>Users start the week with clarity</h3>
+          <p>Instead of hunting through recordings, they get a focused list of top priorities, risks, missed meetings, and likely follow-ups.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Core product flow</h2>
+        <p>The product is intentionally simple at the surface. The heavy lifting happens behind the scenes in ingestion, enrichment, ranking, and delivery.</p>
+      </div>
+      <div class="flow">
+        <div class="flow-step">
+          <span>Step 1</span>
+          <h3>Connect Webex</h3>
+          <p>Pull meetings, participants, recordings, and transcripts for the user.</p>
+        </div>
+        <div class="flow-step">
+          <span>Step 2</span>
+          <h3>Transcribe</h3>
+          <p>Use existing transcripts first and fall back to speech-to-text when needed.</p>
+        </div>
+        <div class="flow-step">
+          <span>Step 3</span>
+          <h3>Extract</h3>
+          <p>Identify decisions, actions, owners, due dates, blockers, and open questions.</p>
+        </div>
+        <div class="flow-step">
+          <span>Step 4</span>
+          <h3>Rank</h3>
+          <p>Prioritize by relevance, urgency, user mentions, and cross-meeting repetition.</p>
+        </div>
+        <div class="flow-step">
+          <span>Step 5</span>
+          <h3>Deliver</h3>
+          <p>Send a Monday or Friday briefing through Slack, email, or a web dashboard.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>How it would live</h2>
+        <p>The strongest rollout starts outside Webex and uses Webex as the source of truth. That gives the product speed now and flexibility later.</p>
+      </div>
+      <div class="grid-3">
+        <article class="panel card">
+          <div class="pill">Phase 1</div>
+          <h3>Standalone assistant</h3>
+          <p>The user connects Webex, and the weekly brief arrives in email, Slack, or a dedicated web dashboard.</p>
+        </article>
+        <article class="panel card">
+          <div class="pill">Phase 2</div>
+          <h3>Hybrid delivery</h3>
+          <p>The main product stays independent while important summaries and deep links begin surfacing back into Webex.</p>
+        </article>
+        <article class="panel card">
+          <div class="pill">Phase 3</div>
+          <h3>Selective embedding</h3>
+          <p>Once proven, the most useful parts can appear directly inside Webex for a more native enterprise experience.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Included documents</h2>
+        <p>Everything below is ready to commit as a lightweight concept repo and share with product, engineering, or leadership stakeholders.</p>
+      </div>
+      <div class="doc-list">
+        <a class="doc-link" href="./docs/founder-one-pager.md">
+          <strong>Founder One-Pager</strong>
+          Fast concept summary for quick sharing.
+        </a>
+        <a class="doc-link" href="./docs/product-prd.md">
+          <strong>Product PRD</strong>
+          Goals, users, scope, requirements, and success metrics.
+        </a>
+        <a class="doc-link" href="./docs/pitch-deck-outline.md">
+          <strong>Pitch Deck Outline</strong>
+          Slide-by-slide narrative for a product or innovation pitch.
+        </a>
+        <a class="doc-link" href="./docs/system-design.md">
+          <strong>System Design</strong>
+          Architecture, processing flow, data model, and tech stack.
+        </a>
+        <a class="doc-link" href="./docs/deployment-models.md">
+          <strong>Deployment Models</strong>
+          Standalone vs embedded vs hybrid, with a recommended rollout path.
+        </a>
+        <a class="doc-link" href="./docs/mvp-backlog.md">
+          <strong>MVP Backlog</strong>
+          Epics, stories, acceptance criteria, and phased build plan.
+        </a>
+        <a class="doc-link" href="./mockup/index.html">
+          <strong>HTML Mockup</strong>
+          Shareable browser demo of the product experience.
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Built as a concept package for GitHub sharing and early product discussion.
+    </footer>
+  </div>
+</body>
+</html>
